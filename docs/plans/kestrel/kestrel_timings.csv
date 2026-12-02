@@ -1,0 +1,10 @@
+query,sf,rows_loaded,median_ms
+q1_order_status_summary,0.01,82630,0.026
+q3_shipping_priority,0.01,82630,54.583
+q5_supplier_volume,0.01,82630,43.039
+q6_forecast_revenue_change,0.01,82630,0.032
+q9_nation_profit,0.01,82630,44.288
+d1_point_lookup,0.01,82630,0.020
+d2_top_n,0.01,82630,9.727
+d3_three_way_join,0.01,82630,8.943
+d4_date_range,0.01,82630,0.020

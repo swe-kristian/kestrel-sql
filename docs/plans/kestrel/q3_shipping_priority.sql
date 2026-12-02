@@ -1,0 +1,1 @@
+SELECT c.c_name, o.o_orderkey, SUM(l.l_extendedprice * (1 - l.l_discount)) AS revenue, o.o_orderdate FROM orders o JOIN lineitem l ON o.o_orderkey = l.l_orderkey JOIN customer c ON o.o_custkey = c.c_custkey WHERE o.o_orderdate BETWEEN '1995-01-01' AND '1995-12-31' GROUP BY c.c_name, o.o_orderkey, o.o_orderdate ORDER BY revenue DESC LIMIT 20;

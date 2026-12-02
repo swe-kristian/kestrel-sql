@@ -1,0 +1,10 @@
+Aggregate  (cost=8.32..8.33 rows=1 width=8) (actual time=0.008..0.009 rows=1 loops=1)
+  Buffers: shared hit=2
+  ->  Index Scan using lineitem_ship on lineitem l  (cost=0.29..8.32 rows=1 width=16) (actual time=0.007..0.007 rows=0 loops=1)
+        Index Cond: ((l_shipdate >= '1994-01-01'::text) AND (l_shipdate <= '1994-12-31'::text))
+        Filter: ((l_discount >= '0.02'::double precision) AND (l_discount <= '0.06'::double precision) AND (l_quantity < '30'::double precision))
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=114
+Planning Time: 0.298 ms
+Execution Time: 0.026 ms

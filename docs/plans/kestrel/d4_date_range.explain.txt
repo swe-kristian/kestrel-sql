@@ -1,0 +1,12 @@
+logical plan:
+Project [1] [COUNT(*)]
+  Aggregate [groups=0, aggs=1] [groups: ; aggs: COUNT(*)]
+    Filter [l_shipdate BETWEEN '1995-06-01' AND '1995-06-30']
+      Scan lineitem [1 cols]
+
+physical plan:
+ id | node                                                                         | est. rows | est. cost | width | actual rows | time ms
+------------------------------------------------------------------------------------------------------------------------------------------
+  2 | Project [COUNT(*)]                                                           |         1 |     28.05 |     8 |           1 |   0.002
+  1 |   Hash Aggregate [groups: ; aggs: COUNT(*)]                                  |         1 |     28.04 |     8 |           1 |   0.002
+  0 |     Index Scan on lineitem using lineitem_ship keys 1995-06-01 to 1995-06-30 |         1 |     28.01 |    24 |           0 |   0.001

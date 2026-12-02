@@ -1,0 +1,12 @@
+Limit  (cost=610.14..610.17 rows=10 width=12) (actual time=2.415..2.418 rows=10 loops=1)
+  Buffers: shared hit=142
+  ->  Sort  (cost=610.14..647.64 rows=15000 width=12) (actual time=2.414..2.415 rows=10 loops=1)
+        Sort Key: o_totalprice DESC, o_orderkey
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=142
+        ->  Seq Scan on orders  (cost=0.00..286.00 rows=15000 width=12) (actual time=0.009..1.363 rows=15000 loops=1)
+              Buffers: shared hit=136
+Planning:
+  Buffers: shared hit=114
+Planning Time: 0.283 ms
+Execution Time: 2.436 ms

@@ -1,0 +1,12 @@
+logical plan:
+Project [1] [SUM((l_extendedprice * (1 - l_discount)))]
+  Aggregate [groups=0, aggs=1] [groups: ; aggs: SUM((l_extendedprice * (1 - l_discount)))]
+    Filter [((l_shipdate BETWEEN '1994-01-01' AND '1994-12-31' AND l_discount BETWEEN 0.02 AND 0.06) AND (l_quantity < 30))]
+      Scan l [4 cols]
+
+physical plan:
+ id | node                                                                                                                             | est. rows | est. cost | width | actual rows | time ms
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  2 | Project [SUM((l_extendedprice * (1 - l_discount)))]                                                                              |         1 |     28.04 |     8 |           1 |   0.003
+  1 |   Hash Aggregate [groups: ; aggs: SUM((l_extendedprice * (1 - l_discount)))]                                                     |         1 |     28.03 |     8 |           1 |   0.002
+  0 |     Index Scan on l using lineitem_ship keys 1994-01-01 to 1994-12-31 [(l_discount BETWEEN 0.02 AND 0.06 AND (l_quantity < 30))] |         0 |     28.01 |    48 |           0 |   0.000

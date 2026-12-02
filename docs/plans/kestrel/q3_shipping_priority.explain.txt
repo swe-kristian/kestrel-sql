@@ -1,0 +1,26 @@
+logical plan:
+Project [4] [c_name, o_orderkey, SUM((l_extendedprice * (1 - l_discount))), o_orderdate]
+  Limit [limit=20, offset=0]
+    Sort [1 keys, top 20] [SUM((l_extendedprice * (1 - l_discount))) DESC]
+      Aggregate [groups=3, aggs=1] [groups: c_name, o_orderkey, o_orderdate; aggs: SUM((l_extendedprice * (1 - l_discount)))]
+        Join (Inner) [on (o_custkey = c_custkey)]
+          Filter [o_orderdate BETWEEN '1995-01-01' AND '1995-12-31']
+            Join (Inner) [on (o_orderkey = l_orderkey)]
+              Scan o [3 cols]
+              Scan l [3 cols]
+          Scan c [2 cols]
+
+physical plan:
+ id | node                                                                                                             | est. rows | est. cost | width | actual rows | time ms
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 14 | Project [c_name, o_orderkey, SUM((l_extendedprice * (1 - l_discount))), o_orderdate]                             |        20 |   3191.92 |    60 |           0 |   0.000
+ 13 |   Limit [limit=20, offset=0]                                                                                     |        20 |   3191.12 |    60 |           0 |   0.000
+ 12 |     Sort top 20 [SUM((l_extendedprice * (1 - l_discount))) DESC]                                                 |        20 |   3191.07 |    60 |           0 |   0.000
+ 11 |       Hash Aggregate [groups: c_name, o_orderkey, o_orderdate; aggs: SUM((l_extendedprice * (1 - l_discount)))]  |        40 |   3189.80 |    60 |           0 |   0.000
+ 10 |         Project [o_orderkey, o_custkey, o_orderdate, l_orderkey, l_extendedprice, l_discount, c_custkey, c_name] |        40 |   3188.60 |    80 |           0 |  42.450
+  8 |           Hash Join (Inner) [build left; keys o_orderkey]                                                        |        40 |   3188.20 |    80 |           0 |  42.449
+  5 |             Hash Join (Inner) [build right; keys c_custkey]                                                      |         1 |    602.89 |    60 |           0 |   9.404
+  3 |               Seq Scan on c                                                                                      |      1500 |     35.59 |    28 |        1500 |   0.630
+  1 |               Filter [o_orderdate BETWEEN '1995-01-01' AND '1995-12-31']                                         |         1 |    548.53 |    32 |           0 |   8.593
+  0 |                 Seq Scan on o                                                                                    |     15000 |    473.53 |    32 |       15000 |   6.790
+  2 |             Seq Scan on l                                                                                        |     60000 |   1835.29 |    20 |       60000 |  26.204

@@ -1,0 +1,13 @@
+logical plan:
+Project [2] [o_orderkey, o_totalprice]
+  Limit [limit=10, offset=0]
+    Sort [2 keys, top 10] [o_totalprice DESC, o_orderkey]
+      Scan orders [2 cols]
+
+physical plan:
+ id | node                                            | est. rows | est. cost | width | actual rows | time ms
+-------------------------------------------------------------------------------------------------------------
+  3 | Project [o_orderkey, o_totalprice]              |        10 |    872.90 |    12 |          10 |  10.815
+  2 |   Limit [limit=10, offset=0]                    |        10 |    872.70 |    12 |          10 |  10.811
+  1 |     Sort top 10 [o_totalprice DESC, o_orderkey] |        10 |    872.67 |    12 |          10 |  10.810
+  0 |       Seq Scan on orders                        |     15000 |    473.53 |    12 |       15000 |   8.107

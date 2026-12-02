@@ -1,0 +1,22 @@
+logical plan:
+Project [2] [c_name, COUNT(*)]
+  Limit [limit=5, offset=0]
+    Sort [2 keys, top 5] [COUNT(*) DESC, c_name]
+      Aggregate [groups=1, aggs=1] [groups: c_name; aggs: COUNT(*)]
+        Join (Inner) [on (o_custkey = c_custkey)]
+          Filter [(c_nationkey = 4)]
+            Scan c [3 cols]
+          Scan o [1 cols]
+
+physical plan:
+ id | node                                                        | est. rows | est. cost | width | actual rows | time ms
+-------------------------------------------------------------------------------------------------------------------------
+  8 | Project [c_name, COUNT(*)]                                  |         5 |    742.40 |    32 |           5 |   9.090
+  7 |   Limit [limit=5, offset=0]                                 |         5 |    742.30 |    32 |           5 |   9.089
+  6 |     Sort top 5 [COUNT(*) DESC, c_name]                      |         5 |    742.28 |    32 |           5 |   9.088
+  5 |       Hash Aggregate [groups: c_name; aggs: COUNT(*)]       |       600 |    729.32 |    32 |          60 |   9.069
+  4 |         Project [c_custkey, c_name, c_nationkey, o_custkey] |       600 |    711.32 |    36 |         648 |   8.883
+  3 |           Hash Join (Inner) [build right; keys o_custkey]   |       600 |    705.32 |    36 |         648 |   8.810
+  2 |             Seq Scan on o                                   |     15000 |    473.53 |     4 |       15000 |   5.998
+  1 |             Filter [(c_nationkey = 4)]                      |        60 |     43.09 |    32 |          60 |   0.792
+  0 |               Seq Scan on c                                 |      1500 |     35.59 |    32 |        1500 |   0.668

@@ -1,0 +1,14 @@
+logical plan:
+Project [3] [o_orderstatus, COUNT(*), SUM(o_totalprice)]
+  Sort [1 keys] [o_orderstatus]
+    Aggregate [groups=1, aggs=2] [groups: o_orderstatus; aggs: COUNT(*), SUM(o_totalprice)]
+      Filter [o_orderdate BETWEEN '1994-01-01' AND '1997-12-31']
+        Scan orders [3 cols]
+
+physical plan:
+ id | node                                                                          | est. rows | est. cost | width | actual rows | time ms
+-------------------------------------------------------------------------------------------------------------------------------------------
+  3 | Project [o_orderstatus, COUNT(*), SUM(o_totalprice)]                          |         1 |     28.09 |    40 |           0 |   0.006
+  2 |   Sort [o_orderstatus]                                                        |         1 |     28.06 |    40 |           0 |   0.005
+  1 |     Hash Aggregate [groups: o_orderstatus; aggs: COUNT(*), SUM(o_totalprice)] |         1 |     28.04 |    40 |           0 |   0.003
+  0 |       Index Scan on orders using orders_date keys 1994-01-01 to 1997-12-31    |         1 |     28.01 |    56 |           0 |   0.000

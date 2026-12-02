@@ -1,0 +1,44 @@
+[package]
+name = "kestrel-sql"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.83.0"
+description = "An embedded SQL database engine with a cost-based optimizer, MVCC, and a WAL-backed B+tree storage engine"
+license = "Apache-2.0"
+authors = ["Kristian Raymund A. Espedido"]
+repository = "https://github.com/swe-kristian/kestrel-sql"
+keywords = ["database", "sql", "storage-engine", "mvcc"]
+categories = ["database-implementations"]
+readme = "README.md"
+exclude = ["docs/plans/*.json"]
+
+[[bin]]
+name = "kestrel"
+path = "src/bin/kestrel.rs"
+
+[lib]
+name = "kestrel_sql"
+path = "src/lib.rs"
+
+[dependencies]
+thiserror = "2"
+crc32fast = "1"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[profile.release]
+debug = false
+lto = "thin"
+codegen-units = 1
+
+[profile.bench]
+debug = true
+
+[[bench]]
+name = "micro"
+harness = false
+
+[[bench]]
+name = "tpch"
+harness = false

@@ -1,0 +1,10 @@
+query,postgres_ms
+d1_point_lookup,0.045
+d2_top_n,2.415
+d3_three_way_join,2.180
+d4_date_range,0.038
+q1_order_status_summary,0.063
+q3_shipping_priority,0.089
+q5_supplier_volume,0.098
+q6_forecast_revenue_change,0.027
+q9_nation_profit,0.109

@@ -1,0 +1,35 @@
+Sort  (cost=106.85..106.85 rows=1 width=23) (actual time=0.049..0.051 rows=0 loops=1)
+  Sort Key: (sum(((l.l_extendedprice * ('1'::double precision - l.l_discount)) - (ps.ps_supplycost * l.l_quantity)))) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=9
+  ->  GroupAggregate  (cost=106.81..106.84 rows=1 width=23) (actual time=0.039..0.041 rows=0 loops=1)
+        Group Key: n.n_name
+        Buffers: shared hit=6
+        ->  Sort  (cost=106.81..106.81 rows=1 width=47) (actual time=0.038..0.041 rows=0 loops=1)
+              Sort Key: n.n_name
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=6
+              ->  Nested Loop  (cost=8.60..106.80 rows=1 width=47) (actual time=0.026..0.029 rows=0 loops=1)
+                    Buffers: shared hit=3
+                    ->  Nested Loop  (cost=8.47..106.51 rows=1 width=36) (actual time=0.026..0.028 rows=0 loops=1)
+                          Join Filter: (l.l_suppkey = s.s_suppkey)
+                          Buffers: shared hit=3
+                          ->  Hash Join  (cost=8.32..106.34 rows=1 width=40) (actual time=0.026..0.028 rows=0 loops=1)
+                                Hash Cond: ((ps.ps_partkey = l.l_partkey) AND (ps.ps_suppkey = l.l_suppkey))
+                                Buffers: shared hit=3
+                                ->  Seq Scan on partsupplier ps  (cost=0.00..68.00 rows=4000 width=16) (actual time=0.011..0.012 rows=1 loops=1)
+                                      Buffers: shared hit=1
+                                ->  Hash  (cost=8.31..8.31 rows=1 width=32) (actual time=0.004..0.006 rows=0 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 8kB
+                                      Buffers: shared hit=2
+                                      ->  Index Scan using lineitem_ship on lineitem l  (cost=0.29..8.31 rows=1 width=32) (actual time=0.004..0.004 rows=0 loops=1)
+                                            Index Cond: ((l_shipdate >= '1994-01-01'::text) AND (l_shipdate <= '1995-12-31'::text))
+                                            Buffers: shared hit=2
+                          ->  Index Scan using supplier_pkey on supplier s  (cost=0.14..0.16 rows=1 width=8) (never executed)
+                                Index Cond: (s_suppkey = ps.ps_suppkey)
+                    ->  Index Scan using nation_pkey on nation n  (cost=0.14..0.28 rows=1 width=19) (never executed)
+                          Index Cond: (n_nationkey = s.s_nationkey)
+Planning:
+  Buffers: shared hit=296
+Planning Time: 0.663 ms
+Execution Time: 0.129 ms

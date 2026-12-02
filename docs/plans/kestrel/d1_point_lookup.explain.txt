@@ -1,0 +1,10 @@
+logical plan:
+Project [2] [o_orderkey, o_totalprice]
+  Filter [(o_orderkey = 12345)]
+    Scan orders [2 cols]
+
+physical plan:
+ id | node                                                         | est. rows | est. cost | width | actual rows | time ms
+--------------------------------------------------------------------------------------------------------------------------
+  1 | Project [o_orderkey, o_totalprice]                           |         1 |     28.03 |    12 |           1 |   0.005
+  0 |   Index Scan on orders using orders_pkey keys 12345 to 12345 |         1 |     28.01 |    12 |           1 |   0.004

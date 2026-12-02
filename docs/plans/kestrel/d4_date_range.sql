@@ -1,0 +1,1 @@
+SELECT COUNT(*) FROM lineitem WHERE l_shipdate BETWEEN '1995-06-01' AND '1995-06-30';

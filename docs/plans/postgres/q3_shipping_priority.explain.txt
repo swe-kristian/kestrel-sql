@@ -1,0 +1,28 @@
+Limit  (cost=25.19..25.20 rows=4 width=49) (actual time=0.035..0.036 rows=0 loops=1)
+  Buffers: shared hit=11
+  ->  Sort  (cost=25.19..25.20 rows=4 width=49) (actual time=0.034..0.035 rows=0 loops=1)
+        Sort Key: (sum((l.l_extendedprice * ('1'::double precision - l.l_discount)))) DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=11
+        ->  GroupAggregate  (cost=25.05..25.15 rows=4 width=49) (actual time=0.018..0.019 rows=0 loops=1)
+              Group Key: c.c_name, o.o_orderkey
+              Buffers: shared hit=8
+              ->  Sort  (cost=25.05..25.06 rows=4 width=57) (actual time=0.018..0.019 rows=0 loops=1)
+                    Sort Key: c.c_name, o.o_orderkey
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=8
+                    ->  Nested Loop  (cost=0.85..25.01 rows=4 width=57) (actual time=0.004..0.004 rows=0 loops=1)
+                          Buffers: shared hit=2
+                          ->  Nested Loop  (cost=0.56..16.61 rows=1 width=41) (actual time=0.003..0.004 rows=0 loops=1)
+                                Buffers: shared hit=2
+                                ->  Index Scan using orders_date on orders o  (cost=0.29..8.30 rows=1 width=20) (actual time=0.003..0.003 rows=0 loops=1)
+                                      Index Cond: ((o_orderdate >= '1995-01-01'::text) AND (o_orderdate <= '1995-12-31'::text))
+                                      Buffers: shared hit=2
+                                ->  Index Scan using customer_pkey on customer c  (cost=0.28..8.29 rows=1 width=29) (never executed)
+                                      Index Cond: (c_custkey = o.o_custkey)
+                          ->  Index Scan using lineitem_order on lineitem l  (cost=0.29..8.36 rows=4 width=20) (never executed)
+                                Index Cond: (l_orderkey = o.o_orderkey)
+Planning:
+  Buffers: shared hit=278
+Planning Time: 0.693 ms
+Execution Time: 0.088 ms

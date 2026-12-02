@@ -1,0 +1,7 @@
+Index Scan using orders_pkey on orders  (cost=0.29..8.30 rows=1 width=12) (actual time=0.023..0.024 rows=1 loops=1)
+  Index Cond: (o_orderkey = 12345)
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=83
+Planning Time: 0.239 ms
+Execution Time: 0.071 ms

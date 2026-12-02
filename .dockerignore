@@ -1,0 +1,9 @@
+target
+.git
+*.db
+*.db-wal
+*.db-ckpt
+docs/plans
+examples
+benches
+tests

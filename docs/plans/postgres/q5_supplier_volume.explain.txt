@@ -1,0 +1,41 @@
+Sort  (cost=28.15..28.16 rows=3 width=23) (actual time=0.035..0.036 rows=0 loops=1)
+  Sort Key: (sum((l.l_extendedprice * ('1'::double precision - l.l_discount)))) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=8
+  ->  GroupAggregate  (cost=28.06..28.13 rows=3 width=23) (actual time=0.021..0.022 rows=0 loops=1)
+        Group Key: n.n_name
+        Buffers: shared hit=5
+        ->  Sort  (cost=28.06..28.07 rows=3 width=31) (actual time=0.020..0.022 rows=0 loops=1)
+              Sort Key: n.n_name
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=5
+              ->  Nested Loop  (cost=1.13..28.04 rows=3 width=31) (actual time=0.006..0.007 rows=0 loops=1)
+                    Join Filter: (r.r_regionkey = n.n_regionkey)
+                    Buffers: shared hit=2
+                    ->  Nested Loop  (cost=1.13..26.76 rows=4 width=35) (actual time=0.006..0.007 rows=0 loops=1)
+                          Buffers: shared hit=2
+                          ->  Nested Loop  (cost=1.00..25.65 rows=4 width=20) (actual time=0.006..0.006 rows=0 loops=1)
+                                Buffers: shared hit=2
+                                ->  Nested Loop  (cost=0.85..25.01 rows=4 width=20) (actual time=0.005..0.006 rows=0 loops=1)
+                                      Buffers: shared hit=2
+                                      ->  Nested Loop  (cost=0.56..16.61 rows=1 width=4) (actual time=0.005..0.006 rows=0 loops=1)
+                                            Buffers: shared hit=2
+                                            ->  Index Scan using orders_date on orders o  (cost=0.29..8.30 rows=1 width=8) (actual time=0.005..0.005 rows=0 loops=1)
+                                                  Index Cond: ((o_orderdate >= '1994-01-01'::text) AND (o_orderdate <= '1995-12-31'::text))
+                                                  Buffers: shared hit=2
+                                            ->  Index Only Scan using customer_pkey on customer c  (cost=0.28..8.29 rows=1 width=4) (never executed)
+                                                  Index Cond: (c_custkey = o.o_custkey)
+                                                  Heap Fetches: 0
+                                      ->  Index Scan using lineitem_order on lineitem l  (cost=0.29..8.36 rows=4 width=24) (never executed)
+                                            Index Cond: (l_orderkey = o.o_orderkey)
+                                ->  Index Scan using supplier_pkey on supplier s  (cost=0.14..0.16 rows=1 width=8) (never executed)
+                                      Index Cond: (s_suppkey = l.l_suppkey)
+                          ->  Index Scan using nation_pkey on nation n  (cost=0.14..0.28 rows=1 width=23) (never executed)
+                                Index Cond: (n_nationkey = s.s_nationkey)
+                    ->  Materialize  (cost=0.00..1.08 rows=4 width=4) (never executed)
+                          ->  Seq Scan on region r  (cost=0.00..1.06 rows=4 width=4) (never executed)
+                                Filter: (r_name <> ''::text)
+Planning:
+  Buffers: shared hit=411
+Planning Time: 1.012 ms
+Execution Time: 0.097 ms

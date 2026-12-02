@@ -1,0 +1,28 @@
+logical plan:
+Project [2] [n_name, SUM(((l_extendedprice * (1 - l_discount)) - (ps_supplycost * l_quantity)))]
+  Sort [1 keys] [SUM(((l_extendedprice * (1 - l_discount)) - (ps_supplycost * l_quantity))) DESC]
+    Aggregate [groups=1, aggs=1] [groups: n_name; aggs: SUM(((l_extendedprice * (1 - l_discount)) - (ps_supplycost * l_quantity)))]
+      Join (Inner) [on (s_nationkey = n_nationkey)]
+        Filter [l_shipdate BETWEEN '1994-01-01' AND '1995-12-31']
+          Join (Inner) [on (l_suppkey = s_suppkey)]
+            Join (Inner) [on ((l_partkey = ps_partkey) AND (l_suppkey = ps_suppkey))]
+              Scan l [6 cols]
+              Scan ps [3 cols]
+            Scan s [2 cols]
+        Scan n [2 cols]
+
+physical plan:
+ id | node                                                                                                                                                                          | est. rows | est. cost | width | actual rows | time ms
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 32 | Project [n_name, SUM(((l_extendedprice * (1 - l_discount)) - (ps_supplycost * l_quantity)))]                                                                                  |         1 |   2284.00 |    32 |           0 |   0.000
+ 31 |   Sort [SUM(((l_extendedprice * (1 - l_discount)) - (ps_supplycost * l_quantity))) DESC]                                                                                      |         1 |   2283.98 |    32 |           0 |   0.000
+ 30 |     Hash Aggregate [groups: n_name; aggs: SUM(((l_extendedprice * (1 - l_discount)) - (ps_supplycost * l_quantity)))]                                                         |         1 |   2283.97 |    32 |           0 |   0.000
+ 29 |       Project [l_partkey, l_suppkey, l_quantity, l_extendedprice, l_discount, l_shipdate, ps_partkey, ps_suppkey, ps_supplycost, s_suppkey, s_nationkey, n_nationkey, n_name] |         1 |   2283.94 |   108 |           0 |   0.000
+ 28 |         Hash Join (Inner) [build right; keys n_nationkey]                                                                                                                     |         1 |   2283.93 |   108 |           0 |   0.000
+  4 |           Seq Scan on n                                                                                                                                                       |        25 |      1.25 |    28 |          25 |   0.015
+ 13 |           Hash Join (Inner) [build right; keys s_suppkey, s_suppkey]                                                                                                          |         1 |   2282.34 |    80 |           0 |   0.000
+  3 |             Seq Scan on s                                                                                                                                                     |       100 |      2.37 |     8 |         100 |   0.049
+  5 |             Hash Join (Inner) [build right; keys ps_partkey, ps_suppkey]                                                                                                      |         1 |   2278.45 |    72 |           0 |  43.447
+  2 |               Seq Scan on ps                                                                                                                                                  |      4000 |     83.14 |    16 |        4000 |   1.699
+  1 |               Filter [l_shipdate BETWEEN '1994-01-01' AND '1995-12-31']                                                                                                       |         1 |   2135.29 |    56 |           0 |  41.088
+  0 |                 Seq Scan on l                                                                                                                                                 |     60000 |   1835.29 |    56 |       60000 |  32.587
